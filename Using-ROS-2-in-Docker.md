@@ -4,7 +4,7 @@ I have Docker installed on a Mac.
 
 I have the following added to the profile of my terminal:
 
-    export DROS_NET='rosined'
+    export DROS_NET='rosnet'
     export DROS_IMAGE='osrf/ros:rolling-desktop'
 
     alias novnc='docker run -d --net=${DROS_NET} --env="DISPLAY_WIDTH=3000" --env="DISPLAY_HEIGHT=1800" --env="RUN_XTERM=no" --name=novnc -p 8080:8080 theasp/novnc:latest'
