@@ -18,6 +18,6 @@ As a one-time operation, I have created a Docker network:
 
 I can then use the command `dros` to launch a bash shell in a new ROS 2 container that directs any GUI output to my _novnc_ instance (so the GUI will appear in my web browser).
 
-
+TODO: Mount a local workspace into this container.
 
 
