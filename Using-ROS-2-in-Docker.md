@@ -16,8 +16,15 @@ As a one-time operation, I have created a Docker network:
 
     docker network create ${DROS_NET}
 
-I can then use the command `dros` to launch a bash shell in a new ROS 2 container that directs any GUI output to my _novnc_ instance (so the GUI will appear in my web browser).
+I can then repeatedly use the command `dros` to launch a bash shell in a new ROS 2 container that directs any GUI output to my _novnc_ instance (so the GUI will appear in my web browser).
 
 TODO: Mount a local workspace into this container.
 
+## References
+See: 
+
+* https://hub.docker.com/r/theasp/novnc
+* http://docs.ros.org/en/rolling/index.html
+
+Inspired by https://github.com/nebohq/mac-ros
 
