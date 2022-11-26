@@ -18,7 +18,30 @@ As a one-time operation, I have created a Docker network:
 
 I can then repeatedly use the command `dros` to launch a bash shell in a new ROS 2 container that directs any GUI output to my _novnc_ instance (so the GUI will appear in my web browser).
 
-TODO: Mount a local workspace into this container.
+**TODO**: Mount a local workspace into this container.
+
+## Example
+Open a terminal and start the _novnc_ container in the background:
+
+    novnc &
+
+Then start a bash shell in a new ROS2 container:
+
+    dros
+
+Then in that bash shell, start the _turtlesim_ node:
+
+    ros2 run turtlesim turtlesim_node
+
+Open a new terminal and start another bash shell in a new ROS2 container:
+
+    dros
+
+Then in that bash shell, start the _turtle_teleop_key_ node:
+
+    ros2 run turtlesim turtle_teleop_key
+
+You should be able o drive the turtle and see it move at http://localhost:8080/vnc.html .
 
 ## References
 See: 
