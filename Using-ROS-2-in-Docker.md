@@ -35,7 +35,8 @@ I'll refer to these bash shells that run in a ROS2 container as `dros` shells.
 
     dros
 
-## Example
+## Example Use
+
 Open a terminal and start the _novnc_ container:
 
     novnc
