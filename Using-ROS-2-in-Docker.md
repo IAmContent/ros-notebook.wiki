@@ -13,7 +13,7 @@ Add the following to the .profile that initialises your new terminals:
     alias novnc='docker run -d --net=${DROS_NET} --env="DISPLAY_WIDTH=3000" --env="DISPLAY_HEIGHT=1800" --env="RUN_XTERM=no" --name=novnc -p 8080:8080 theasp/novnc:latest'
     alias dros='docker run -it --rm --net=${DROS_NET} -v ${DROS_WS}:/root/ros2_ws --env="DISPLAY=novnc:0.0" ${DROS_IMAGE} bash'
 
-I'm using `zsh` shells on a Mac, so in my case, I added these to my `~/.zshrc` file.
+I'm using `zsh` shells on a Mac, so in my case, I added the above to my `~/.zshrc` file.
 
 Create a Docker network:
 
