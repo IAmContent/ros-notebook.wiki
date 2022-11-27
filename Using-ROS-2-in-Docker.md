@@ -1,47 +1,56 @@
-# My Set-Up
+# My Set-Up for ROS2 on Docker
 
-I have Docker installed on a Mac.
+## One-time set-up
 
-I have the following added to the profile of my terminal:
+Install Docker
+
+Add the following to the .profile that initialises new terminals:
 
     export DROS_NET='rosnet'
     export DROS_IMAGE='osrf/ros:rolling-desktop'
+    export DROS_WS='/Users/grege/robotics/ros2/ros2_ws'
 
     alias novnc='docker run -d --net=${DROS_NET} --env="DISPLAY_WIDTH=3000" --env="DISPLAY_HEIGHT=1800" --env="RUN_XTERM=no" --name=novnc -p 8080:8080 theasp/novnc:latest'
-    alias dros='docker run -it --rm --net=${DROS_NET} --env="DISPLAY=novnc:0.0" ${DROS_IMAGE} bash'
+    alias dros='docker run -it --rm --net=${DROS_NET} -v ${DROS_WS}:/root/ros2_ws --env="DISPLAY=novnc:0.0" ${DROS_IMAGE} bash'
 
-This allows me to use the command `novnc`, which starts a container that runs noVNC as a web application, listening on port 8080. I can then see the noVNC interface at http://localhost:8080/vnc.html .
-
-As a one-time operation, I have created a Docker network:
+Create a Docker network:
 
     docker network create ${DROS_NET}
 
-I can then repeatedly use the command `dros` to launch a bash shell in a new ROS 2 container that directs any GUI output to my _novnc_ instance (so the GUI will appear in my web browser).
+## Usage
 
-**TODO**: Mount a local workspace into this container.
+Use the command `novnc` to start a container that runs noVNC as a web application, listening on port 8080.
+You can then see the noVNC interface at http://localhost:8080/vnc.html .
 
-## Example
-Open a terminal and start the _novnc_ container in the background:
+    novnc
 
-    novnc &
+You can repeatedly use the command `dros` to launch a bash shell in a new ROS 2 container that:
 
-Then start a bash shell in a new ROS2 container:
+* directs any GUI output to my _novnc_ instance (so the GUI will appear in my web browser);
+* bind-mounts my ROS workspace directory (defined in `DROS_WS`) to the directory `/root/ros2_ws` in the container.
+
+I'll refer to these bash shells that run in a ROS2 container as `dros` shells.
 
     dros
 
-Then in that bash shell, start the _turtlesim_ node:
+## Example
+Open a terminal and start the _novnc_ container:
+
+    novnc
+
+In a `dros` shell, start the _turtlesim_ node:
 
     ros2 run turtlesim turtlesim_node
 
-Open a new terminal and start another bash shell in a new ROS2 container:
-
-    dros
-
-Then in that bash shell, start the _turtle_teleop_key_ node:
+In a `dros` shell, start the _turtle_teleop_key_ node:
 
     ros2 run turtlesim turtle_teleop_key
 
-You should be able o drive the turtle and see it move at http://localhost:8080/vnc.html .
+In a `dros` shell, start the _rqt_graph_ application:
+
+    rqt_graph
+
+You should be able to drive the turtle and see it move at http://localhost:8080/vnc.html . You should also be able to see the rqt_graph window.
 
 ## References
 See: 
