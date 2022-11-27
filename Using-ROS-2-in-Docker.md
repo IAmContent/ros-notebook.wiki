@@ -1,4 +1,4 @@
-# My Set-Up for ROS2 on Docker
+# Set-Up for ROS2 on Docker
 
 ## One-time set-up
 
