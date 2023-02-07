@@ -23,7 +23,7 @@ In order to SSH to the BBB from my Apple Mac, I needed to add the following to a
         KexAlgorithms +diffie-hellman-group1-sha1
         HostKeyAlgorithms=+ssh-rsa
 
-## Setting up IO Python Library for BBB
+## Setting up the Python IO Library (Adafruit_BBIO) for BBB
 Following the instructions at https://learn.adafruit.com/setting-up-io-python-library-on-beaglebone-black/installation-on-ubuntu:
 
 Install the dependencies:
