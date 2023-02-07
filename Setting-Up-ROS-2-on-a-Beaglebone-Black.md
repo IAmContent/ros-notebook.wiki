@@ -1,0 +1,12 @@
+## Install Debian on the Beaglebone Black
+Download the latest Debian image from https://beagleboard.org/latest-images
+
+I used the image `bone-debian-10.3-iot-armhf-2020-04-06-4gb.img.xz` because I don't want to waste space, boot time and power running a desktop.
+
+Follow the instruction on https://beagleboard.org/getting-started#update to burn that image onto a microSD card.
+
+I could not flash the eMMC of my BBB because it is a BBB revision C, which only has 2GB of eMMC storage.
+
+## Use the whole SD card
+Run `sudo /opt/scripts/tools/grow_partition.sh` to expand the partition to use the full SD card, as described in
+https://elinux.org/Beagleboard:Expanding_File_System_Partition_On_A_microSD.
