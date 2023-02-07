@@ -7,6 +7,11 @@ Follow the instruction on https://beagleboard.org/getting-started#update to burn
 
 I could not flash the eMMC of my BBB because it is a BBB revision C, which only has 2GB of eMMC storage.
 
-## Use the whole SD card
+# Use the whole SD card
 Run `sudo /opt/scripts/tools/grow_partition.sh` to expand the partition to use the full SD card, as described in
 https://elinux.org/Beagleboard:Expanding_File_System_Partition_On_A_microSD.
+
+## Upgrade the Kernel and set up the WiFi
+Follow the instructions at https://beagleboard.org/upgrade, which includes instructions for setting up the WiFi.
+
+My USB WiFi dongle gets ignored (it's light doesn't even come on) unless I plug it in **after** Debian has booted up.
