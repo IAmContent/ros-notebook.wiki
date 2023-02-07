@@ -5,9 +5,13 @@ Clone the repository onto the BBB (I have my own clone of the original repositor
 
     git clone https://github.com/IAmContent/quickbot_bbb.git
 
-In order to run it I had to install numpy, which took about an hour to run:
+In order to run it I had to install `numpy`, which took about an hour to run:
 
     pip install numpy
+
+And the `serial` library:
+
+    pip install serial
 
 Run the QuickBot server, as described in https://github.com/IAmContent/quickbot_bbb, for example:
 
