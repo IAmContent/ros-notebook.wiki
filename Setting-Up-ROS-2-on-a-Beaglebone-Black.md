@@ -15,3 +15,11 @@ https://elinux.org/Beagleboard:Expanding_File_System_Partition_On_A_microSD.
 Follow the instructions at https://beagleboard.org/upgrade, which includes instructions for setting up the WiFi.
 
 My USB WiFi dongle gets ignored (it's light doesn't even come on) unless I plug it in **after** Debian has booted up.
+
+In order to SSH to the BBB from my Apple Mac, I needed to add the following to a file at ~/.ssh/config:
+
+    ServerAliveInterval 100
+    Host beaglebone.local
+        KexAlgorithms +diffie-hellman-group1-sha1
+        HostKeyAlgorithms=+ssh-rsa
+
