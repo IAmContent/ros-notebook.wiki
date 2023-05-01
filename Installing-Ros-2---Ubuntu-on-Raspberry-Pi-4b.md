@@ -12,7 +12,7 @@ Check that the `UTF-8` local is installed:
 ```
 local
 ```
-Set-up the Ubuntu repo and keys:
+Set-up repositories and keys:
 ```
 sudo apt install software-properties-common
 ```
@@ -20,9 +20,36 @@ sudo apt install software-properties-common
 sudo add-apt-repository universe
 ```
 ```
+sudo apt update
+```
+```
+sudo apt install curl -y
+```
+```
+sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
+```
+```
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release && echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
+```
+```
+ls /etc/apt/sources.list.d/
+```
+```
+cat /etc/apt/sources.list.d/ros2.list
+```
+Install ROS 2
+```
 
 ```
 ```
+
 ```
 ```
+
+```
+```
+
+```
+```
+
 ```
