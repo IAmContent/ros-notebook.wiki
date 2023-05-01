@@ -8,11 +8,13 @@ See https://ubuntu.com/tutorials/how-to-install-ubuntu-on-your-raspberry-pi
 
 # Install ROS 2
 Follow the instructions in [the ROS documentation](https://docs.ros.org/en/rolling/Installation/Ubuntu-Install-Debians.html). In my case, this entailed the following.
-Check that the `UTF-8` local is installed:
+
+## Check that the `UTF-8` local is installed
 ```
 local
 ```
-Set-up repositories and keys:
+
+## Set-up repositories and keys
 ```
 sudo apt install software-properties-common
 ```
@@ -37,19 +39,38 @@ ls /etc/apt/sources.list.d/
 ```
 cat /etc/apt/sources.list.d/ros2.list
 ```
-Install ROS 2
+## Install ROS 2
 ```
-
-```
-```
-
+sudo apt update
 ```
 ```
-
+sudo apt upgrade
 ```
 ```
-
+sudo apt install ros-rolling-ros-base
+```
+# Find the device's IP address, if required
+```
+sudo apt install net-tools
 ```
 ```
-
+ifconfig
+```
+# Install ROS Examples and test them
+```
+sudo apt-get install ros-rolling-demo-nodes-py
+```
+In one terminal:
+```
+source /opt/ros/rolling/setup.bash
+```
+```
+ros2 run demo_nodes_py talker
+```
+In another terminal:
+```
+source /opt/ros/rolling/setup.bash
+```
+```
+ros2 run demo_nodes_py listener## 
 ```
