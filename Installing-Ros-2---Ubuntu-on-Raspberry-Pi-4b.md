@@ -74,3 +74,13 @@ source /opt/ros/rolling/setup.bash
 ```
 ros2 run demo_nodes_py listener## 
 ```
+# Back-up the SD Card
+Since I'm using a Mac, I followed [these instructions](https://medium.com/@ccarnino/backup-raspberry-pi-sd-card-on-macos-the-2019-simple-way-to-clone-1517af972ca5):
+
+1. Use the 'Disk Utility' App
+2. From the menu choose `View > Show All Devices`
+3. Right-click the SD card device (not the partition inside of it) and choose `Image from “<<device-name>.”`
+4. Save in the format `DVD/CD master`.
+5. Once the backup file has been created, change its extension from `.cdr` to `.iso`.
+
+The backup can be written to a new SD card using [Balena Etcher](https://www.balena.io/etcher).
