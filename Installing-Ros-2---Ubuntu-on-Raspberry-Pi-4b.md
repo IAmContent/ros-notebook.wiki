@@ -72,8 +72,45 @@ In another terminal:
 source /opt/ros/rolling/setup.bash
 ```
 ```
-ros2 run demo_nodes_py listener## 
+ros2 run demo_nodes_py listener
 ```
+
+# Install Colcon
+To build packages you will need Colcon installed, as described [in the ROS docs](http://docs.ros.org/en/rolling/Tutorials/Beginner-Client-Libraries/Colcon-Tutorial.html#install-colcon)
+```
+sudo apt install python3-colcon-common-extensions
+```
+
+# Create a Workspace
+```
+mkdir -p ~/ros2_ws/src
+```
+
+# Create and build a package
+As described [in the ROS docs](http://docs.ros.org/en/rolling/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html#create-a-package).
+## Create the package
+Move to the workspace's source directory:
+```
+cd ~/ros2_ws/src
+```
+Create the package and edit its configuration files:
+```
+ros2 pkg create --build-type ament_python --node-name my_node my_package --license Apache-2.0
+```
+## Build the package
+cd to the workspace directory (not the src directory)
+```
+cd ~/ros2_ws
+```
+Build all of the packages in the workspace:
+```
+colcon build
+```
+Or build a specific package:
+```
+colcon build --packages-select my_package
+```
+
 # Back-up the SD Card
 Since I'm using a Mac, I followed [these instructions](https://medium.com/@ccarnino/backup-raspberry-pi-sd-card-on-macos-the-2019-simple-way-to-clone-1517af972ca5):
 
