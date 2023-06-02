@@ -95,7 +95,7 @@ cd ~/ros2_ws/src
 ```
 Create the package and edit its configuration files:
 ```
-ros2 pkg create --build-type ament_python --node-name my_node my_package --license Apache-2.0
+ros2 pkg create --build-type ament_python --node-name my_node my_package --license MIT
 ```
 ## Build the package
 cd to the workspace directory (not the src directory)
