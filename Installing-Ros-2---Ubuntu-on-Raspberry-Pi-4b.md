@@ -102,9 +102,9 @@ cd to the workspace directory (not the src directory)
 ```
 cd ~/ros2_ws
 ```
-Build all of the packages in the workspace:
+Build all of the packages in the workspace, using symlinks instead of copying files from the source (so modifications to the Python files are picked up without a rebuild):
 ```
-colcon build
+colcon build --symlink-install
 ```
 Or build a specific package:
 ```
