@@ -11,7 +11,7 @@ Follow the instructions in [the ROS documentation](https://docs.ros.org/en/rolli
 
 ## Check that the `UTF-8` local is installed
 ```
-local
+locale
 ```
 
 ## Set-up repositories and keys
