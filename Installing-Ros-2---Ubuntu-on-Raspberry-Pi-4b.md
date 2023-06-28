@@ -49,6 +49,10 @@ sudo apt upgrade
 ```
 sudo apt install ros-rolling-ros-base
 ```
+Optionally, initialise ROS in every Bash terminal:
+```
+echo "source /opt/ros/rolling/setup.bash" >> ~/.bashrc
+```
 # Find the device's IP address, if required
 ```
 sudo apt install net-tools
