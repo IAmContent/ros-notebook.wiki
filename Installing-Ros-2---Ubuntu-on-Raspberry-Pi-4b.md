@@ -114,6 +114,13 @@ Or build a specific package:
 ```
 colcon build --packages-select my_package
 ```
+Optionally, initialise this workspace in every Bash terminal:
+```
+echo "cd ~/ros2_ws" >> ~/.bashrc
+```
+```
+echo "source install/setup.sh" >> ~/.bashrc
+```
 
 # Back-up the SD Card
 Since I'm using a Mac, I followed [these instructions](https://medium.com/@ccarnino/backup-raspberry-pi-sd-card-on-macos-the-2019-simple-way-to-clone-1517af972ca5):
